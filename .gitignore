@@ -1,11 +1,34 @@
-### Terraform ###
-# Local .terraform directories
+# Terraform: estado, planos e variáveis locais podem conter segredos
 **/.terraform/*
-
-# .tfstate files
 *.tfstate
 *.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
+# Segredos e chaves
+.env
+.env.*
+!.env.example
 *.pem
-*.pub
+*.key
 *.ppk
+id_rsa*
+id_ed25519*
+
+# Chaves SSH geradas localmente com ssh-keygen (nunca versionar)
+iac-dev
+iac-dev.pub
+iac-prod
+iac-prod.pub
+
+# Python
+__pycache__/
+*.pyc
+.venv/
